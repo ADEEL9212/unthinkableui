@@ -13,9 +13,15 @@ const EnhancedPromptInput = ({ onSend, placeholder = "Type / for commands, @ to 
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   const handleSend = () => {
-    if (message.trim()) {
-      onSend(message);
+    const trimmedMessage = message.trim();
+    if (trimmedMessage) {
+      onSend(trimmedMessage);
       setMessage("");
+      
+      // Reset textarea height if needed
+      if (textareaRef.current) {
+        textareaRef.current.style.height = 'auto';
+      }
     }
   };
 

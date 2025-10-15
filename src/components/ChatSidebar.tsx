@@ -71,33 +71,39 @@ const ChatSidebar = ({ onNewChat, onSelectChat, onClose }: ChatSidebarProps) => 
           </div>
           
           <div className="space-y-1">
-            {chats.map((chat) => (
-              <div
-                key={chat.id}
-                onClick={() => onSelectChat(chat.id)}
-                className={`flex items-center px-2 py-2 rounded-md cursor-pointer transition-all hover-scale ${
-                  chat.active 
-                    ? 'bg-primary/10 border border-primary/20' 
-                    : 'hover:bg-accent'
-                }`}
-              >
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
-                  chat.active ? 'bg-primary/20 text-primary' : 'bg-muted text-muted-foreground'
-                }`}>
-                  <MessageSquare className="h-4 w-4" />
-                </div>
-                
-                <div className="ml-3 flex-1 min-w-0">
-                  <div className="flex justify-between items-center">
-                    <p className={`text-sm font-medium truncate ${
-                      chat.active ? 'text-primary' : 'text-foreground'
-                    }`}>{chat.name}</p>
-                    <p className="text-xs text-muted-foreground">{chat.time}</p>
+            {chats.length > 0 ? (
+              chats.map((chat) => (
+                <div
+                  key={chat.id}
+                  onClick={() => onSelectChat(chat.id)}
+                  className={`flex items-center px-2 py-2 rounded-md cursor-pointer transition-all hover-scale ${
+                    chat.active 
+                      ? 'bg-primary/10 border border-primary/20' 
+                      : 'hover:bg-accent'
+                  }`}
+                >
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
+                    chat.active ? 'bg-primary/20 text-primary' : 'bg-muted text-muted-foreground'
+                  }`}>
+                    <MessageSquare className="h-4 w-4" />
                   </div>
-                  <p className="text-xs text-muted-foreground truncate">{chat.preview}</p>
+                  
+                  <div className="ml-3 flex-1 min-w-0">
+                    <div className="flex justify-between items-center">
+                      <p className={`text-sm font-medium truncate ${
+                        chat.active ? 'text-primary' : 'text-foreground'
+                      }`}>{chat.name}</p>
+                      <p className="text-xs text-muted-foreground">{chat.time}</p>
+                    </div>
+                    <p className="text-xs text-muted-foreground truncate">{chat.preview}</p>
+                  </div>
                 </div>
+              ))
+            ) : (
+              <div className="px-2 py-4 text-center text-sm text-muted-foreground">
+                No chats yet. Start a new conversation!
               </div>
-            ))}
+            )}
           </div>
 
           {/* Folders */}
@@ -106,19 +112,25 @@ const ChatSidebar = ({ onNewChat, onSelectChat, onClose }: ChatSidebarProps) => 
           </div>
           
           <div className="space-y-1">
-            {folders.map((folder, index) => (
-              <div key={index} className="flex items-center px-2 py-2 rounded-md hover:bg-accent cursor-pointer transition-all">
-                <div className="w-8 h-8 rounded-full bg-muted flex items-center justify-center text-muted-foreground">
-                  <Folder className="h-4 w-4" />
-                </div>
-                <div className="ml-3 flex-1">
-                  <div className="flex justify-between items-center">
-                    <p className="text-sm font-medium text-foreground">{folder.name}</p>
-                    <p className="text-xs text-muted-foreground">{folder.count}</p>
+            {folders.length > 0 ? (
+              folders.map((folder, index) => (
+                <div key={`folder-${index}`} className="flex items-center px-2 py-2 rounded-md hover:bg-accent cursor-pointer transition-all">
+                  <div className="w-8 h-8 rounded-full bg-muted flex items-center justify-center text-muted-foreground">
+                    <Folder className="h-4 w-4" />
+                  </div>
+                  <div className="ml-3 flex-1">
+                    <div className="flex justify-between items-center">
+                      <p className="text-sm font-medium text-foreground">{folder.name}</p>
+                      <p className="text-xs text-muted-foreground">{folder.count}</p>
+                    </div>
                   </div>
                 </div>
+              ))
+            ) : (
+              <div className="px-2 py-4 text-center text-sm text-muted-foreground">
+                No folders available
               </div>
-            ))}
+            )}
           </div>
         </div>
       </ScrollArea>

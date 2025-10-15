@@ -15,6 +15,10 @@ interface ChatMessageProps {
 }
 
 const ChatMessage = ({ role, content, citations, timestamp }: ChatMessageProps) => {
+  if (!content) {
+    return null;
+  }
+
   if (role === 'user') {
     return (
       <div className="flex justify-end animate-fade-in">
